@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:news_app/providers/article_provider.dart';
+import 'package:news_app/screens/home_screen.dart';
+import 'package:provider/provider.dart';
 
 class CategoryWidget extends StatelessWidget {
   final String text;
@@ -9,7 +12,15 @@ class CategoryWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return InkWell(
-      onTap: () {},
+      onTap: () {
+        context.read<ArticleProvider>().dataModel = null;
+        Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (context) => HomeScreen(category: text.toLowerCase()),
+          ),
+        );
+      },
       borderRadius: BorderRadius.circular(16),
       child: Container(
         alignment: Alignment.center,
