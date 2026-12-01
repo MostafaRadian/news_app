@@ -4,7 +4,8 @@ import 'package:news_app/widgets/news_item.dart';
 import 'package:provider/provider.dart';
 
 class HomeScreen extends StatelessWidget {
-  const HomeScreen({super.key});
+  final String category;
+  const HomeScreen({required this.category, super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -14,7 +15,7 @@ class HomeScreen extends StatelessWidget {
         builder: (context, value, child) {
           final data = value.dataModel?.articles;
           if (data == null) {
-            value.getNews();
+            value.getNews(category: category);
             return const Center(child: CircularProgressIndicator());
           } else {
             return ListView.builder(

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:news_app/providers/article_provider.dart';
 import 'package:news_app/providers/auth_provider.dart';
+import 'package:news_app/screens/categories_screen.dart';
 import 'package:news_app/screens/signup_screen.dart';
 import 'package:provider/provider.dart';
 
@@ -78,7 +79,7 @@ class MyApp extends StatelessWidget {
             ),
           ),
         ),
-        home: SignupScreen(),
+        home: CategoriesScreen(),
       ),
     );
   }

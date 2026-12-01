@@ -5,8 +5,8 @@ import 'package:news_app/services/articles_service.dart';
 class ArticleProvider extends ChangeNotifier {
   Articles? dataModel;
 
-  Future<void> getNews() async {
-    dataModel = await ArticlesService.fetchData();
+  Future<void> getNews({required String category}) async {
+    dataModel = await ArticlesService.fetchData(cat: category);
     notifyListeners();
   }
 }
