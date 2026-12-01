@@ -46,3 +46,7 @@ app.*.map.json
 
 # Widget Preview related
 .widget_preview/
+
+# Local category screen draft
+/lib/screens/categories_screen.dart
+/lib/widgets/category_widget.dart

@@ -17,25 +17,10 @@ class HomeScreen extends StatelessWidget {
             value.getNews();
             return const Center(child: CircularProgressIndicator());
           } else {
-            return ListView(
+            return ListView.builder(
               padding: const EdgeInsets.fromLTRB(16, 20, 16, 28),
-              children: [
-                const Text(
-                  "Top stories",
-                  style: TextStyle(
-                    fontSize: 27,
-                    fontWeight: FontWeight.bold,
-                    color: Color(0xff172b3d),
-                  ),
-                ),
-                const SizedBox(height: 4),
-                Text(
-                  "The latest headlines, all in one place.",
-                  style: TextStyle(color: Colors.blueGrey.shade600),
-                ),
-                const SizedBox(height: 18),
-                ...data.map((article) => NewsItem(article: article)),
-              ],
+              itemCount: data.length,
+              itemBuilder: (context, index) => NewsItem(article: data[index]),
             );
           }
         },
